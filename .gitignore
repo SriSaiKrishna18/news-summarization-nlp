@@ -1,0 +1,52 @@
+# ── Python ──
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# ── Virtual Environment ──
+.venv/
+venv/
+env/
+
+# ── IDE ──
+.vscode/
+.idea/
+*.swp
+*.swo
+.gemini/
+
+# ── Model Weights (too large for git) ──
+models/checkpoints/
+*.bin
+*.safetensors
+*.pt
+*.pth
+
+# ── Data Files (reproducible via scripts) ──
+data/raw/
+data/processed/
+data/eda/
+
+# ── W&B Experiment Tracking ──
+wandb/
+
+# ── Logs ──
+*.log
+train_output.log
+train_error.log
+
+# ── Temp / OS ──
+.DS_Store
+Thumbs.db
+*.tmp
+/tmp/
+
+# ── Analysis / Debug Files ──
+analyse.txt
+error.txt
+run_training.bat

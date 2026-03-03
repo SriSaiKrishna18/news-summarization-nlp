@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - MODEL_PATH=${MODEL_PATH:-models/checkpoints/merged_model}
+      - USE_ONNX=${USE_ONNX:-false}
+      - DEVICE=${DEVICE:-cpu}
+    volumes:
+      - ../models/checkpoints:/app/models/checkpoints:ro
+    deploy:
+      resources:
+        limits:
+          memory: 8G
+    restart: unless-stopped
+
+  streamlit:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile.streamlit
+    ports:
+      - "8501:8501"
+    environment:
+      - API_BASE=http://api:8000
+    depends_on:
+      - api
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+    restart: unless-stopped

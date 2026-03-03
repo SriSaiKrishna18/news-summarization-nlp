@@ -1,0 +1,70 @@
+{
+  "evaluation_template": {
+    "version": "1.0",
+    "description": "Human evaluation template for news summarization quality assessment",
+    "instructions": "Rate each summary on 4 dimensions using a 1-5 scale. Read the original article first, then rate the summary.",
+    "scale": {
+      "1": "Very Poor",
+      "2": "Poor",
+      "3": "Acceptable",
+      "4": "Good",
+      "5": "Excellent"
+    },
+    "dimensions": {
+      "coherence": {
+        "description": "Does the summary read naturally and flow well? Is it grammatically correct?",
+        "guidelines": "1 = Incoherent/ungrammatical, 5 = Perfectly natural and well-structured"
+      },
+      "relevance": {
+        "description": "Does the summary cover the main points of the article?",
+        "guidelines": "1 = Misses all key points, 5 = Captures all important information"
+      },
+      "conciseness": {
+        "description": "Is the summary appropriately concise? No unnecessary or redundant details?",
+        "guidelines": "1 = Very redundant/verbose, 5 = Perfectly concise"
+      },
+      "faithfulness": {
+        "description": "Does the summary contain only facts that are supported by the article? No hallucinations?",
+        "guidelines": "1 = Contains multiple hallucinated facts, 5 = Every claim is supported by the article"
+      }
+    }
+  },
+  "samples": [
+    {
+      "sample_id": 1,
+      "article": "[ARTICLE TEXT HERE]",
+      "reference_summary": "[REFERENCE SUMMARY HERE]",
+      "generated_summary": "[MODEL-GENERATED SUMMARY HERE]",
+      "system": "hybrid_lexrank_t5",
+      "ratings": {
+        "annotator_1": {
+          "coherence": null,
+          "relevance": null,
+          "conciseness": null,
+          "faithfulness": null,
+          "notes": ""
+        },
+        "annotator_2": {
+          "coherence": null,
+          "relevance": null,
+          "conciseness": null,
+          "faithfulness": null,
+          "notes": ""
+        },
+        "annotator_3": {
+          "coherence": null,
+          "relevance": null,
+          "conciseness": null,
+          "faithfulness": null,
+          "notes": ""
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "num_samples_target": 100,
+    "num_annotators_min": 3,
+    "agreement_metric": "krippendorff_alpha",
+    "agreement_threshold": 0.6
+  }
+}
